@@ -1,13 +1,13 @@
 import "./globals.css";
-import Navbar from '@/components/Navbar'
+import Navbar from "@/components/Navbar";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-    >
-      <Navbar />
-        <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <body className="min-h-full flex flex-col">
+        <Navbar />
+        {children}
+      </body>
     </html>
   );
 }

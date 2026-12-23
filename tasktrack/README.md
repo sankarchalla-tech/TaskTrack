@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## TaskTrack
+A full-stack project and task tracking web app built with Next.js, TypeScript, and MongoDB Atlas.
 
-## Getting Started
+Features (v1)
+Create, view, and organize projects on a dashboard and /projects list.
 
-First, run the development server:
+View a project detail page (/projects/[id]) with its associated tasks.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Create tasks with title, priority (LOW, MEDIUM, HIGH), and optional due date.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Update task status (TODO, IN_PROGRESS, DONE) and delete tasks with server-side validation.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Streaming loading states and route revalidation after mutations.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Planned Features
+Edit existing projects and task details (title, priority, due date).
 
-## Learn More
+Filter and search tasks by status, priority, or keyword.
 
-To learn more about Next.js, take a look at the following resources:
+Authentication and per-user project ownership.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Activity history and due-date reminders.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Tech Stack
+Frontend & Framework: React, Next.js (App Router)
 
-## Deploy on Vercel
+Language: TypeScript, Zod
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Database & ODM: MongoDB, MongoDB Atlas, Mongoose
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Styling: Tailwind CSS
+
+Version Control: Git & GitHub (HTTPS + Git Credential Manager)

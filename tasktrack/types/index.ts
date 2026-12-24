@@ -1,4 +1,4 @@
-export type ProjectStatus = "COMPLETED" | "IN_PROGRESS" | "PENDING"
+export type ProjectStatus = "COMPLETED" | "IN_PROGRESS" | "PENDING" | "ACTIVE"
 
 export type TaskStatus = "TODO" | "IN_PROGRESS" | "DONE"
 

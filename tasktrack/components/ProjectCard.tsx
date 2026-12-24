@@ -1,4 +1,5 @@
 import { Project } from "@/types";
+import Link from "next/link";
 
 type ProjectCardProps = { project: Project };
 
@@ -19,7 +20,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article className="group mx-auto my-6 max-w-xl rounded-xl boarder boarder-zinc-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:boarder-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
       <div className="">
+        <Link href={`/projects/${project.id}/`} >
         <h2 className="">Project : {project.title}</h2>
+        </Link>
         <p>Status : {project.status}</p>
         <span>
           Description : {project.description && <p>{project.description}</p>}

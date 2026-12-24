@@ -1,44 +1,30 @@
 import ProjectCard from "@/components/ProjectCard";
-import { Project } from "@/types"
-
+import { projects } from "@/lib/data";
 
 function Projectspage() {
-  const projects: Project[] = [
-  {
-    id: "001",
-    title: "TaskTrack",
-    status: "IN_PROGRESS",
-    dueDate: new Date("2027-01-31"),
-    description: "A project and task tracker built with Next.js and MongoDB.",
-    createdAt: new Date("2026-12-20"),
-    updatedAt: new Date("2026-12-24"),
-  },
-  {
-    id: "002",
-    title: "Expense Tracker",
-    status: "PENDING",
-    description: "Track daily expenses and view monthly summaries.",
-    createdAt: new Date("2026-12-22"),
-    updatedAt: new Date("2026-12-22"),
-  },
-  {
-    id: "003",
-    title: "Portfolio Website",
-    status: "COMPLETED",
-    dueDate: new Date("2026-12-15"),
-    createdAt: new Date("2026-11-01"),
-    updatedAt: new Date("2026-12-14"),
-  },
-];
+
   return (
+    <div className="mx-auto max-w-5xl px-4 py-6">
+  <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-zinc-200 pb-4 dark:border-zinc-800">
     <div>
-      <h1>Projects</h1>
-      {
-        projects.map((item) => (
-          <ProjectCard key={item.id} project={item} />
-        ))
-      }
+      <h1 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-100">
+        Projects
+      </h1>
+      <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+        Manage and open your active workspaces.
+      </p>
     </div>
+    <span className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+      {projects.length} {projects.length === 1 ? "project" : "projects"}
+    </span>
+  </div>
+
+  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {projects.map((item) => (
+      <ProjectCard key={item.id} project={item} />
+    ))}
+  </div>
+</div>
   )
 }
 

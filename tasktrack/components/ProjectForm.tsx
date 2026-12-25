@@ -9,6 +9,7 @@ const formSchema = z.object({
   status: z.string(),
   dueDate: z.string(),
 });
+const conn = process.env.MONGODB_URI;
 
 export default function ProjectForm() {
   const { Field, handleSubmit } = useForm({

@@ -42,7 +42,7 @@ Activity history and due-date reminders.
 ## Tech Stack
 Frontend & Framework: React, Next.js (App Router)
 
-Language: TypeScript
+Language: TypeScript, Zod, Tanstack
 
 Database & ODM: MongoDB, MongoDB Atlas, Mongoose
 

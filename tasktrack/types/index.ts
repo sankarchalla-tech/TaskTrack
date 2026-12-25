@@ -1,4 +1,4 @@
-export type ProjectStatus = "COMPLETED" | "IN_PROGRESS" | "PENDING" | "ACTIVE"
+export type ProjectStatus = "COMPLETED" | "IN_PROGRESS" | "PENDING" 
 
 export type TaskStatus = "TODO" | "IN_PROGRESS" | "DONE"
 
@@ -27,24 +27,19 @@ export type Task = {
 }
 
 
-const task01 : Task = {
-    id: "01",
-    projectId: "p-01",
-    title: "testing Task",
-    priority: "LOW",
-    dueDate: new Date('2027-02-01'),
-    status: "IN_PROGRESS",
-    description: "Desc",
-    createdAt: new Date(),
-    updatedAt: new Date('2027-01-01'),
-}
+export type ProjectFormState = {
+    error?: string;
+    errors?: {
+        title?: string[];
+        description?: string[];
+        status?: string[];
+        dueDate?: Date;
+    }
+    values?: {
+    title: string;
+    description: string;
+    status: ProjectStatus;
+    dueDate: string;
+  };
 
-const SampleProject : Project = {
-    id: "p-01",
-    title: "Project001",
-    status:"PENDING",
-    dueDate: new Date(),
-    description:"",
-    createdAt: new Date(),
-    updatedAt: new Date()
-} 
+}

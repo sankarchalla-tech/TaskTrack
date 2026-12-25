@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 
 const statusStyles: Record<ProjectStatus, string> = {
-  ACTIVE: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
+//   ACTIVE: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
   IN_PROGRESS: "bg-amber-50 text-amber-800 ring-amber-600/20",
   COMPLETED: "bg-sky-50 text-sky-700 ring-sky-600/20",
   PENDING: "bg-zinc-100 text-zinc-600 ring-zinc-500/20",

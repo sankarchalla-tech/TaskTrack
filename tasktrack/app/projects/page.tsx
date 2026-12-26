@@ -6,10 +6,10 @@ import { getProjects } from '@/lib/projects'
 async function Projectspage() {
     const projects = await getProjects();
 
-    if(projects.length === 0) 
-    {
-      return <p>No Projects yet.</p>
-    }
+    // if(projects.length === 0) 
+    // {
+    //   return <p>No Projects yet.</p>
+    // }
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">

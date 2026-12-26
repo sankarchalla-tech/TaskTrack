@@ -1,8 +1,16 @@
 import ProjectCard from "@/components/ProjectCard";
-import { projects } from "@/lib/data";
+// import { projects } from "@/lib/data";
 import Link from "next/link";
+import { getProjects } from '@/lib/projects'
 
-function Projectspage() {
+async function Projectspage() {
+    const projects = await getProjects();
+
+    if(projects.length === 0) 
+    {
+      return <p>No Projects yet.</p>
+    }
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
       <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-zinc-200 pb-4 dark:border-zinc-800">

@@ -1,7 +1,8 @@
-import { projects } from "@/lib/data";
+// import { projects } from "@/lib/data";
 import { Project,ProjectStatus } from "@/types";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { getProjectById } from "@/lib/projects";
 
 const statusStyles: Record<ProjectStatus, string> = {
 //   ACTIVE: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
@@ -12,9 +13,7 @@ const statusStyles: Record<ProjectStatus, string> = {
 
 async function ProjectDetailsPage({ params }: PageProps<"/projects/[id]">) {
   const { id } = await params;
-  const searchedProject: Project | undefined = projects.find(
-    (project) => project.id === id,
-  );
+  const searchedProject: Project | undefined = await getProjectById(id)
 
   if (!searchedProject) {
     notFound();

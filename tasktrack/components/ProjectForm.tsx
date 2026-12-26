@@ -2,11 +2,12 @@
 
 import { useForm } from "@tanstack/react-form";
 import z from "zod";
+import createProject from '@/app/projects/actions'
 
 const formSchema = z.object({
   title: z.string().trim().min(1, "Enter a valid Title"),
   description: z.string(),
-  status: z.string(),
+  status: z.enum(["PENDING", "IN_PROGRESS", "COMPLETED"]),
   dueDate: z.string(),
 });
 const conn = process.env.MONGODB_URI;
@@ -16,11 +17,12 @@ export default function ProjectForm() {
     defaultValues: {
       title: "",
       description: "",
-      status: "",
+      status: "PENDING" as z.infer<typeof formSchema>["status"],
       dueDate: "",
     },
     onSubmit: ({ value }) => {
       console.log(JSON.stringify(value));
+      createProject(value)
     },
     validators: {
       onSubmit: formSchema,
@@ -95,7 +97,9 @@ export default function ProjectForm() {
               <select
                 id={field.name}
                 value={field.state.value ?? "PENDING"}
-                onChange={(e) => field.handleChange(e.target.value)}
+                onChange={(e) =>
+                  field.handleChange(e.target.value as z.infer<typeof formSchema>["status"])
+                }
                 className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none transition focus:border-zinc-500 focus:ring-2 focus:ring-zinc-200 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:ring-zinc-800"
               >
                 <option value="PENDING">Pending</option>

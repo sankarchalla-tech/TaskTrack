@@ -1,28 +1,27 @@
 "use client";
 
 import { useForm } from "@tanstack/react-form";
-import z from "zod";
 import createProject from '@/app/projects/actions'
+import { formSchema, type ProjectFormValues } from '@/lib/validations'
+import z from "zod";
+import { useState} from 'react'
 
-const formSchema = z.object({
-  title: z.string().trim().min(1, "Enter a valid Title"),
-  description: z.string(),
-  status: z.enum(["PENDING", "IN_PROGRESS", "COMPLETED"]),
-  dueDate: z.string(),
-});
-const conn = process.env.MONGODB_URI;
-
-export default function ProjectForm() {
-  const { Field, handleSubmit } = useForm({
-    defaultValues: {
-      title: "",
+const defaultValues: ProjectFormValues = {
+   title: "",
       description: "",
       status: "PENDING" as z.infer<typeof formSchema>["status"],
       dueDate: "",
-    },
-    onSubmit: ({ value }) => {
-      console.log(JSON.stringify(value));
-      createProject(value)
+}
+
+export default function ProjectForm() {
+
+  const [serverError, setServerError] = useState("");
+
+  const { Field, handleSubmit } = useForm({
+    defaultValues,
+    onSubmit: async ({ value }) => {
+     const result = await createProject(value);
+      if(result?.error) setServerError(result.error);
     },
     validators: {
       onSubmit: formSchema,
@@ -31,9 +30,9 @@ export default function ProjectForm() {
 
   return (
     <form
-      onSubmit={(e) => {
+      onSubmit={ (e) => {
         e.preventDefault();
-        handleSubmit();
+         handleSubmit();
       }}
       className="mx-auto max-w-xl space-y-4 rounded-2xl border border-zinc-200 bg-white p-6 mt-6 shadow-sm "
     >
@@ -139,6 +138,7 @@ export default function ProjectForm() {
       </div>
 
       <div className="flex justify-end pt-2">
+        {serverError && <p>{serverError}</p>}
         <button
           type="submit"
           className="inline-flex items-center justify-center rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
